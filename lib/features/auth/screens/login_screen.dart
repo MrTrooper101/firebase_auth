@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_tutorial/features/auth/screens/phone_auth_screen.dart';
 import 'package:flutter/material.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -60,6 +61,16 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Text(
                 isLogin ? 'Create Account' : 'Already have an account? Login',
               ),
+            ),
+            Divider(height: 32),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => PhoneAuthScreen()),
+                );
+              },
+              child: Text("Login with Phone (OTP)"),
             ),
           ],
         ),
